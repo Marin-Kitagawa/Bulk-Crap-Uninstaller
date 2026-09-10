@@ -7,6 +7,7 @@ using System;
 using System.Drawing;
 using System.Windows.Forms;
 using BulkCrapUninstaller.Functions.Ratings;
+using Klocman.Theming;
 
 namespace BulkCrapUninstaller.Forms
 {
@@ -17,6 +18,7 @@ namespace BulkCrapUninstaller.Forms
         private RatingPopup()
         {
             InitializeComponent();
+            ThemeManager.Register(this);
         }
 
         public static UninstallerRating ShowRateDialog(Form owner, string applicationName)

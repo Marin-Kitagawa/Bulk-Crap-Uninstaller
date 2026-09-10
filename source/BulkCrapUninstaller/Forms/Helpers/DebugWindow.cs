@@ -16,6 +16,7 @@ using BulkCrapUninstaller.Properties;
 using Klocman.Binding.Settings;
 using Klocman.Forms.Tools;
 using Klocman.IO;
+using Klocman.Theming;
 
 namespace BulkCrapUninstaller.Forms
 {
@@ -33,6 +34,7 @@ namespace BulkCrapUninstaller.Forms
             _appUninstaller = appUninstaller;
 
             InitializeComponent();
+            ThemeManager.Register(this);
 
             if (DesignMode) return;
 

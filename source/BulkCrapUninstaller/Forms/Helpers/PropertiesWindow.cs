@@ -15,6 +15,7 @@ using BulkCrapUninstaller.Properties;
 using Klocman.Extensions;
 using Klocman.Forms.Tools;
 using UninstallTools;
+using Klocman.Theming;
 
 namespace BulkCrapUninstaller.Forms
 {
@@ -25,6 +26,7 @@ namespace BulkCrapUninstaller.Forms
         public PropertiesWindow()
         {
             InitializeComponent();
+            ThemeManager.Register(this);
 
             Icon = Resources.Icon_Logo;
 

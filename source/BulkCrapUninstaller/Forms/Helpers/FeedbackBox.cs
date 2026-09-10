@@ -6,6 +6,7 @@
 using System;
 using System.Windows.Forms;
 using BulkCrapUninstaller.Properties;
+using Klocman.Theming;
 
 namespace BulkCrapUninstaller.Forms
 {
@@ -32,6 +33,7 @@ namespace BulkCrapUninstaller.Forms
         private FeedbackBox()
         {
             InitializeComponent();
+            ThemeManager.Register(this);
 
             if (DesignMode) return;
 

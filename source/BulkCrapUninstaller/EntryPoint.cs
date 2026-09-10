@@ -13,6 +13,7 @@ using System.Runtime.InteropServices;
 using System.Threading;
 using System.Windows.Forms;
 using BulkCrapUninstaller.Forms;
+using BulkCrapUninstaller.Functions;
 using Klocman;
 using Klocman.Extensions;
 using Klocman.Forms;
@@ -157,6 +158,9 @@ namespace BulkCrapUninstaller
             // Order is semi-important, prepare settings should go first.
             Program.PrepareSettings();
             CultureConfigurator.SetupCulture();
+            // Has to run before the first window is created - the process-wide dark mode flag
+            // that dark menus and scroll bars depend on is only read by windows made afterwards.
+            ThemeSetup.Initialize();
             //try
             //{
             //    UpdateSystem.ProcessPendingUpdates();

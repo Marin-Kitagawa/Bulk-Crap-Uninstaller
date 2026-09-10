@@ -9,6 +9,7 @@ using System.Drawing;
 using System.Windows.Forms;
 using BulkCrapUninstaller.Functions.ApplicationList;
 using Klocman.Forms.Tools;
+using Klocman.Theming;
 
 namespace BulkCrapUninstaller.Controls
 {
@@ -85,7 +86,17 @@ namespace BulkCrapUninstaller.Controls
 
         private void ThisEnabledChanged(object sender, EventArgs e)
         {
-            BackColor = Enabled ? SystemColors.ControlLightLight : SystemColors.Control;
+            RefreshThemeColors();
+        }
+
+        /// <summary>
+        ///     Repaints the legend background using the active theme. The legend sits on a
+        ///     lighter shade than the form so it reads as a panel, and greys out when disabled.
+        /// </summary>
+        public void RefreshThemeColors()
+        {
+            var palette = ThemeManager.Current;
+            BackColor = Enabled ? palette.LegendBackground : palette.Control;
         }
 
         public event EventHandler CloseRequested;

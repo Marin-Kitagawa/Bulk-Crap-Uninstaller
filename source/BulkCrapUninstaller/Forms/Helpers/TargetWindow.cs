@@ -14,6 +14,7 @@ using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Windows.Forms;
+using Klocman.Theming;
 
 namespace BulkCrapUninstaller.Forms
 {
@@ -26,6 +27,7 @@ namespace BulkCrapUninstaller.Forms
         public TargetWindow()
         {
             InitializeComponent();
+            ThemeManager.Register(this);
 
             fileTargeter1.DirectoriesSelected += DirectoryTargeterDirectoriesSelected;
             windowTargeter1.PickingStarted += WindowTargeter1OnPickingStarted;

@@ -13,6 +13,7 @@ using BulkCrapUninstaller.Properties;
 using Klocman.Extensions;
 using Klocman.Forms.Tools;
 using Klocman.Tools;
+using Klocman.Theming;
 
 namespace BulkCrapUninstaller.Forms
 {
@@ -21,6 +22,7 @@ namespace BulkCrapUninstaller.Forms
         public AboutBox()
         {
             InitializeComponent();
+            ThemeManager.Register(this);
             labelVersion.Text += AssemblyVersion;
             labelCopyright.Text = AssemblyCopyright;
             labelCompanyName.Text = AssemblyCompany;

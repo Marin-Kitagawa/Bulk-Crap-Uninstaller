@@ -61,6 +61,33 @@ namespace Klocman.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Dark.
+        /// </summary>
+        public static string Enums_AppTheme_Dark {
+            get {
+                return ResourceManager.GetString("Enums_AppTheme_Dark", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Light.
+        /// </summary>
+        public static string Enums_AppTheme_Light {
+            get {
+                return ResourceManager.GetString("Enums_AppTheme_Light", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Follow Windows setting.
+        /// </summary>
+        public static string Enums_AppTheme_System {
+            get {
+                return ResourceManager.GetString("Enums_AppTheme_System", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to Ask.
         /// </summary>
         public static string Enums_YesNoAsk_Ask {

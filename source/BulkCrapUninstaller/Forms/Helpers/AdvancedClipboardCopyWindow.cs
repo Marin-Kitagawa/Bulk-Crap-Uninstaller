@@ -9,6 +9,7 @@ using System.Windows.Forms;
 using BulkCrapUninstaller.Functions;
 using Klocman.Forms.Tools;
 using UninstallTools;
+using Klocman.Theming;
 
 namespace BulkCrapUninstaller.Forms
 {
@@ -17,6 +18,7 @@ namespace BulkCrapUninstaller.Forms
         private AdvancedClipboardCopyWindow()
         {
             InitializeComponent();
+            ThemeManager.Register(this);
         }
 
         public static void ShowDialog(Form parent, IEnumerable<ApplicationUninstallerEntry> targets)

@@ -12,6 +12,7 @@ using Klocman.Localising;
 using UninstallTools;
 using UninstallTools.Factory;
 using UninstallTools.Uninstaller;
+using Klocman.Theming;
 
 namespace BulkCrapUninstaller.Forms
 {
@@ -26,6 +27,7 @@ namespace BulkCrapUninstaller.Forms
         public BeginUninstallTaskWizard()
         {
             InitializeComponent();
+            ThemeManager.Register(this);
 
             Icon = MessageBoxes.DefaultOwner.Icon;
             DialogResult = DialogResult.Cancel;

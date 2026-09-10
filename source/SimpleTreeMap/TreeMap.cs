@@ -169,7 +169,8 @@ namespace SimpleTreeMap
             //var font = new Font("Arial", 8);
             var gfx = e.Graphics;
 
-            gfx.FillRectangle(new SolidBrush(Color.Black), ClientRectangle);
+            using (var backdrop = new SolidBrush(BackColor))
+                gfx.FillRectangle(backdrop, ClientRectangle);
 
             if (_rectangles == null)
             {

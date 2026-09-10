@@ -75,11 +75,15 @@ namespace BulkCrapUninstaller.Forms
             flowLayoutPanel2 = new FlowLayoutPanel();
             label7 = new Label();
             button2 = new Button();
-            tabControl = new TabControl();
+            tabControl = new Klocman.Theming.ThemedTabControl();
             tabPageGeneral = new TabPage();
             propertiesSidebar1 = new BulkCrapUninstaller.Controls.PropertiesSidebar();
             tabPageInterface = new TabPage();
             groupBoxLanguage = new GroupBox();
+            groupBoxTheme = new GroupBox();
+            panelTheme = new Panel();
+            comboBoxTheme = new ComboBox();
+            labelTheme = new Label();
             tabPageUninstallation = new TabPage();
             uninstallationSettings1 = new BulkCrapUninstaller.Controls.UninstallationSettings();
             tabPageDetection = new TabPage();
@@ -133,6 +137,8 @@ namespace BulkCrapUninstaller.Forms
             tabPageGeneral.SuspendLayout();
             tabPageInterface.SuspendLayout();
             groupBoxLanguage.SuspendLayout();
+            groupBoxTheme.SuspendLayout();
+            panelTheme.SuspendLayout();
             tabPageUninstallation.SuspendLayout();
             tabPageDetection.SuspendLayout();
             groupBoxAppStores.SuspendLayout();
@@ -477,17 +483,62 @@ namespace BulkCrapUninstaller.Forms
             tabPageInterface.Controls.Add(groupBoxMisc);
             tabPageInterface.Controls.Add(groupBoxMessages);
             tabPageInterface.Controls.Add(groupBoxLanguage);
+            tabPageInterface.Controls.Add(groupBoxTheme);
             tabPageInterface.Name = "tabPageInterface";
             tabPageInterface.UseVisualStyleBackColor = true;
             // 
             // groupBoxLanguage
-            // 
+            //
             resources.ApplyResources(groupBoxLanguage, "groupBoxLanguage");
             groupBoxLanguage.Controls.Add(panel3);
             groupBoxLanguage.Controls.Add(label10);
             groupBoxLanguage.Name = "groupBoxLanguage";
             groupBoxLanguage.TabStop = false;
-            // 
+            //
+            // groupBoxTheme
+            //
+            // Laid out in code rather than through resources so that no new entries are needed
+            // in the 22 translated resx files - the captions are set from Localisable on load.
+            groupBoxTheme.Controls.Add(panelTheme);
+            groupBoxTheme.Dock = DockStyle.Top;
+            groupBoxTheme.Location = new System.Drawing.Point(4, 3);
+            groupBoxTheme.Name = "groupBoxTheme";
+            groupBoxTheme.Padding = new Padding(4, 6, 4, 6);
+            groupBoxTheme.Size = new System.Drawing.Size(413, 56);
+            groupBoxTheme.TabIndex = 0;
+            groupBoxTheme.TabStop = false;
+            //
+            // panelTheme
+            //
+            panelTheme.Controls.Add(comboBoxTheme);
+            panelTheme.Controls.Add(labelTheme);
+            panelTheme.Dock = DockStyle.Top;
+            panelTheme.Location = new System.Drawing.Point(4, 22);
+            panelTheme.Name = "panelTheme";
+            panelTheme.Size = new System.Drawing.Size(405, 27);
+            panelTheme.TabIndex = 0;
+            //
+            // comboBoxTheme
+            //
+            comboBoxTheme.Dock = DockStyle.Right;
+            comboBoxTheme.DropDownStyle = ComboBoxStyle.DropDownList;
+            comboBoxTheme.FormattingEnabled = true;
+            comboBoxTheme.Location = new System.Drawing.Point(185, 0);
+            comboBoxTheme.Name = "comboBoxTheme";
+            comboBoxTheme.Size = new System.Drawing.Size(220, 23);
+            comboBoxTheme.TabIndex = 1;
+            comboBoxTheme.SelectedIndexChanged += comboBoxTheme_SelectedIndexChanged;
+            //
+            // labelTheme
+            //
+            labelTheme.AutoSize = true;
+            labelTheme.Dock = DockStyle.Left;
+            labelTheme.Location = new System.Drawing.Point(0, 0);
+            labelTheme.Name = "labelTheme";
+            labelTheme.Padding = new Padding(0, 5, 0, 0);
+            labelTheme.Size = new System.Drawing.Size(100, 20);
+            labelTheme.TabIndex = 0;
+            //
             // tabPageUninstallation
             // 
             resources.ApplyResources(tabPageUninstallation, "tabPageUninstallation");
@@ -757,6 +808,8 @@ namespace BulkCrapUninstaller.Forms
             tabPageInterface.ResumeLayout(false);
             tabPageInterface.PerformLayout();
             groupBoxLanguage.ResumeLayout(false);
+            groupBoxTheme.ResumeLayout(false);
+            panelTheme.ResumeLayout(false);
             groupBoxLanguage.PerformLayout();
             tabPageUninstallation.ResumeLayout(false);
             tabPageUninstallation.PerformLayout();
@@ -819,7 +872,11 @@ namespace BulkCrapUninstaller.Forms
         private Label label9;
         private Label label10;
         private SplitContainer splitContainer1;
-        private TabControl tabControl;
+        private Klocman.Theming.ThemedTabControl tabControl;
+        private GroupBox groupBoxTheme;
+        private Panel panelTheme;
+        private ComboBox comboBoxTheme;
+        private Label labelTheme;
         private TabPage tabPageMisc;
         private TabPage tabPageExternal;
         private Panel panel4;
@@ -872,4 +929,4 @@ namespace BulkCrapUninstaller.Forms
         private ComboBox comboBoxDoubleClick;
         private Label label3;
     }
-}
+}

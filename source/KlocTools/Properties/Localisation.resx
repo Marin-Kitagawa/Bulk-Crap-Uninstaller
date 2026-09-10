@@ -295,4 +295,13 @@ You can copy detailed information about this error to the clipboard by clicking 
   <data name="FileInfo_ProductVersion" xml:space="preserve">
     <value>Product Version</value>
   </data>
+  <data name="Enums_AppTheme_System" xml:space="preserve">
+    <value>Follow Windows setting</value>
+  </data>
+  <data name="Enums_AppTheme_Light" xml:space="preserve">
+    <value>Light</value>
+  </data>
+  <data name="Enums_AppTheme_Dark" xml:space="preserve">
+    <value>Dark</value>
+  </data>
 </root>

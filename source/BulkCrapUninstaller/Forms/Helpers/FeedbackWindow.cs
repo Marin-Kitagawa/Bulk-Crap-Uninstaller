@@ -5,6 +5,7 @@
 
 using System;
 using System.Windows.Forms;
+using Klocman.Theming;
 
 namespace BulkCrapUninstaller.Forms
 {
@@ -13,6 +14,7 @@ namespace BulkCrapUninstaller.Forms
         public FeedbackWindow()
         {
             InitializeComponent();
+            ThemeManager.Register(this);
             webBrowser.DocumentCompleted += webBrowser_DocumentCompleted;
             webBrowser.ScrollBarsEnabled = false;
             //webBrowser.Visible = false;

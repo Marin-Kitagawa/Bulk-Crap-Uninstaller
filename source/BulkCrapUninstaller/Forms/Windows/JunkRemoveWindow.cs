@@ -21,6 +21,7 @@ using Klocman.Resources;
 using Klocman.Tools;
 using UninstallTools.Junk.Confidence;
 using UninstallTools.Junk.Containers;
+using Klocman.Theming;
 
 namespace BulkCrapUninstaller.Forms
 {
@@ -37,6 +38,7 @@ namespace BulkCrapUninstaller.Forms
         public JunkRemoveWindow(IEnumerable<IJunkResult> junk)
         {
             InitializeComponent();
+            ThemeManager.Register(this);
 
             Icon = Resources.Icon_Logo;
 

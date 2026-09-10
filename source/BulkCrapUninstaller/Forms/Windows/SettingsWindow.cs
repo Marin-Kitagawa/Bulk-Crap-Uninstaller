@@ -14,6 +14,7 @@ using Klocman;
 using Klocman.Binding.Settings;
 using Klocman.Forms.Tools;
 using Klocman.Localising;
+using Klocman.Theming;
 
 namespace BulkCrapUninstaller.Forms
 {
@@ -28,6 +29,7 @@ namespace BulkCrapUninstaller.Forms
         public SettingsWindow()
         {
             InitializeComponent();
+            ThemeManager.Register(this);
         }
 
         protected override void OnLoad(EventArgs e)
@@ -84,6 +86,15 @@ namespace BulkCrapUninstaller.Forms
                 comboBoxDoubleClick.Items.Add(wrapper);
             }
             _settings.Subscribe(DoubleClickSettingChanged, x => x.UninstallerListDoubleClickAction, this);
+
+            // Captions are set here instead of through resources so that adding this setting
+            // does not require touching all 22 translated resx files.
+            groupBoxTheme.Text = Localisable.SettingsWindow_Theme_Group;
+            labelTheme.Text = Localisable.SettingsWindow_Theme_Label;
+
+            foreach (AppTheme value in Enum.GetValues(typeof(AppTheme)))
+                comboBoxTheme.Items.Add(new LocalisedEnumWrapper(value));
+            _settings.Subscribe(ThemeSettingChanged, x => x.WindowTheme, this);
 
             comboBoxLanguage.Items.Add(Localisable.DefaultLanguage);
             foreach (var languageCode in CultureConfigurator.SupportedLanguages.OrderBy(x => x.DisplayName))
@@ -244,6 +255,23 @@ namespace BulkCrapUninstaller.Forms
                 return;
 
             comboBoxDoubleClick.SelectedItem = newSelection;
+        }
+
+        private void comboBoxTheme_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (comboBoxTheme.SelectedItem is LocalisedEnumWrapper wrapper)
+                _settings.Settings.WindowTheme = (AppTheme)wrapper.TargetEnum;
+        }
+
+        private void ThemeSettingChanged(object sender, SettingChangedEventArgs<AppTheme> args)
+        {
+            var newSelection = comboBoxTheme.Items.Cast<LocalisedEnumWrapper>()
+                .FirstOrDefault(x => x.TargetEnum.Equals(args.NewValue));
+            if (newSelection != null && !newSelection.Equals(comboBoxTheme.SelectedItem))
+                comboBoxTheme.SelectedItem = newSelection;
+
+            // Restyles every open window straight away - no restart needed for the theme.
+            ThemeManager.SetTheme(args.NewValue);
         }
     }
 }

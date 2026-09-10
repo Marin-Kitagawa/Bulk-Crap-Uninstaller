@@ -5,6 +5,7 @@
 
 using System.Drawing;
 using System.Windows.Forms;
+using Klocman.Theming;
 
 namespace Klocman.Controls
 {
@@ -32,10 +33,15 @@ namespace Klocman.Controls
         private void LineSeparator_Paint(object sender, PaintEventArgs e)
         {
             var g = e.Graphics;
+            var palette = ThemeManager.Current;
 
-            g.DrawLine(Pens.DarkGray, new Point(0, 0), new Point(Width, 0));
+            // Two lines make an etched groove: a darker line above a lighter one. Under the dark
+            // theme the pair has to be inverted or the separator looks like a bright scratch.
+            using var top = new Pen(palette.IsDark ? palette.ControlDark : Color.DarkGray);
+            using var bottom = new Pen(palette.IsDark ? palette.Border : Color.White);
 
-            g.DrawLine(Pens.White, new Point(0, 1), new Point(Width, 1));
+            g.DrawLine(top, new Point(0, 0), new Point(Width, 0));
+            g.DrawLine(bottom, new Point(0, 1), new Point(Width, 1));
         }
 
         #endregion Methods

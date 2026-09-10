@@ -19,6 +19,25 @@ namespace BulkCrapUninstaller.Functions.ApplicationList
             Color.FromArgb(unchecked((int) 0xff5189d3)), Color.FromArgb(unchecked((int)0xff91bfdb)),
             Color.FromArgb(unchecked((int)0xfffee090)), Color.FromArgb(unchecked((int) 0xffc9dade)));
 
+        /// <summary>
+        ///     Dark theme equivalents of <see cref="Normal" />. The pastels above are meant to sit
+        ///     under black text; on a dark row they wash out the white text completely, so these
+        ///     are deep, desaturated versions of the same hues that keep light text readable.
+        /// </summary>
+        public static ApplicationListColors NormalDark = new(
+            Color.FromArgb(unchecked((int)0xff1e3b22)), Color.FromArgb(unchecked((int)0xff1c3049)),
+            Color.FromArgb(unchecked((int)0xff3a3a3a)), Color.FromArgb(unchecked((int)0xff4a2a1c)),
+            Color.FromArgb(unchecked((int)0xff33244a)), Color.FromArgb(unchecked((int)0xff143d3d)));
+
+        /// <summary>
+        ///     Dark theme equivalents of <see cref="ColorBlind" />, keeping the hue separation of
+        ///     the colourblind-safe palette while dropping the luminance to suit light text.
+        /// </summary>
+        public static ApplicationListColors ColorBlindDark = new(
+            Color.FromArgb(unchecked((int)0xff5c1a15)), Color.FromArgb(unchecked((int)0xff6b3520)),
+            Color.FromArgb(unchecked((int)0xff1f3a5c)), Color.FromArgb(unchecked((int)0xff2e4a5c)),
+            Color.FromArgb(unchecked((int)0xff5c4d18)), Color.FromArgb(unchecked((int)0xff3a4448)));
+
         public ApplicationListColors(Color verifiedColor, Color unverifiedColor, Color invalidColor,
             Color unregisteredColor, Color windowsFeatureColor, Color windowsStoreAppColor)
         {

@@ -21,6 +21,7 @@ using Klocman.Forms.Tools;
 using Klocman.Tools;
 using UninstallTools;
 using UninstallTools.Uninstaller;
+using Klocman.Theming;
 
 namespace BulkCrapUninstaller.Forms
 {
@@ -63,6 +64,7 @@ namespace BulkCrapUninstaller.Forms
         private UninstallProgressWindow()
         {
             InitializeComponent();
+            ThemeManager.Register(this);
 
             Text += " - Bulk Crap Uninstaller";
 

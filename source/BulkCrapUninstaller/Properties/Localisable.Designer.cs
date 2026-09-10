@@ -1963,5 +1963,23 @@ namespace BulkCrapUninstaller.Properties {
                 return ResourceManager.GetString("UninstallProgressWindow_Uninstalling", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Appearance.
+        /// </summary>
+        internal static string SettingsWindow_Theme_Group {
+            get {
+                return ResourceManager.GetString("SettingsWindow_Theme_Group", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Application theme:.
+        /// </summary>
+        internal static string SettingsWindow_Theme_Label {
+            get {
+                return ResourceManager.GetString("SettingsWindow_Theme_Label", resourceCulture);
+            }
+        }
     }
 }

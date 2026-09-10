@@ -9,6 +9,7 @@ using System.Drawing;
 using System.Windows.Forms;
 using BulkCrapUninstaller.Controls;
 using Klocman.Extensions;
+using Klocman.Theming;
 
 namespace BulkCrapUninstaller.Forms
 {
@@ -19,6 +20,7 @@ namespace BulkCrapUninstaller.Forms
         public ListLegendWindow()
         {
             InitializeComponent();
+            ThemeManager.Register(this);
 
             listLegend1.CloseRequested += (sender, args) =>
             {

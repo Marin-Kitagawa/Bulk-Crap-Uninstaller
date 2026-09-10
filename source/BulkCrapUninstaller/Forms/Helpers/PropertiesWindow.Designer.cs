@@ -37,11 +37,11 @@ namespace BulkCrapUninstaller.Forms
             copyToClipboardToolStripMenuItem = new ToolStripMenuItem();
             saveToFileToolStripMenuItem = new ToolStripMenuItem();
             saveFileDialog1 = new SaveFileDialog();
-            tabControl1 = new TabControl();
+            tabControl1 = new Klocman.Theming.ThemedTabControl();
             tabPage1 = new TabPage();
             tabPage2 = new TabPage();
             dataGridView1 = new DataGridView();
-            tabControl2 = new TabControl();
+            tabControl2 = new Klocman.Theming.ThemedTabControl();
             tabPageOverview = new TabPage();
             tabPageFileInfo = new TabPage();
             tabPageRegistry = new TabPage();
@@ -175,14 +175,14 @@ namespace BulkCrapUninstaller.Forms
         private ToolStripMenuItem copyToClipboardToolStripMenuItem;
         private ToolStripMenuItem saveToFileToolStripMenuItem;
         private SaveFileDialog saveFileDialog1;
-        private TabControl tabControl1;
+        private Klocman.Theming.ThemedTabControl tabControl1;
         private TabPage tabPage1;
         private TabPage tabPage2;
         private DataGridView dataGridView1;
-        private TabControl tabControl2;
+        private Klocman.Theming.ThemedTabControl tabControl2;
         private TabPage tabPageOverview;
         private TabPage tabPageFileInfo;
         private TabPage tabPageRegistry;
         private TabPage tabPageCertificate;
     }
-}
+}

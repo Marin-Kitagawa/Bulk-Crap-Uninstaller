@@ -17,6 +17,7 @@ using Klocman.Forms.Tools;
 using Klocman.IO;
 using Klocman.Native;
 using Klocman.Subsystems;
+using Klocman.Theming;
 using Klocman.Tools;
 using SimpleTreeMap;
 using System;
@@ -78,6 +79,7 @@ namespace BulkCrapUninstaller.Forms
             Application.DoEvents();
 
             InitializeComponent();
+            ThemeManager.Register(this);
 
             // Setup settings
             _setMan = new SettingTools(Settings.Default.SettingBinder, this);
@@ -170,6 +172,11 @@ namespace BulkCrapUninstaller.Forms
 
             _styleController = new WindowStyleController(this);
 
+            // The two style systems overlap, so the window has to be restyled whenever the
+            // theme changes and not just when the system-style setting is toggled.
+            ThemeManager.ThemeChanged += OnThemeChanged;
+            Disposed += (_, _) => ThemeManager.ThemeChanged -= OnThemeChanged;
+
             // Initialize the status bar
             toolStripLabelStatus_TextChanged(this, EventArgs.Empty);
 
@@ -231,6 +238,24 @@ namespace BulkCrapUninstaller.Forms
             {
                 Console.WriteLine(exception);
             }
+        }
+
+        private void OnThemeChanged(object sender, EventArgs e)
+        {
+            ApplyWindowStyles(Settings.Default.WindowUseSystemTheme);
+        }
+
+        /// <summary>
+        ///     Reconciles the system-style setting with the active theme. Controls set to
+        ///     FlatStyle.System are painted entirely by Windows and ignore the colours we set, so
+        ///     under a dark theme the standard styles have to win no matter what the setting says.
+        /// </summary>
+        private void ApplyWindowStyles(bool useSystemStyle)
+        {
+            _styleController.SetStyles(useSystemStyle && !ThemeManager.IsDark);
+
+            // SetStyles rewrites FlatStyle across the window, so the theme goes on afterwards.
+            ThemeManager.Apply(this);
         }
 
         protected override void OnFormClosed(FormClosedEventArgs e)
@@ -592,7 +617,7 @@ namespace BulkCrapUninstaller.Forms
                 x => x.ToolbarsShowSettings, this);
             settings.Subscribe((x, y) => toolStrip.Visible = y.NewValue,
                 x => x.ToolbarsShowToolbar, this);
-            settings.Subscribe((x, y) => _styleController.SetStyles(y.NewValue),
+            settings.Subscribe((x, y) => ApplyWindowStyles(y.NewValue),
                 x => x.WindowUseSystemTheme, this);
             settings.Subscribe((x, y) => statusStrip1.Visible = y.NewValue,
                 x => x.ToolbarsShowStatusbar, this);
